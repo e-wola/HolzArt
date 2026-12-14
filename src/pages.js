@@ -136,7 +136,7 @@ function home() {
 
 <section class="hx-sec hx-svc" aria-labelledby="hx-h-svc">
   <div class="wrap"><div class="hx-svc-h"><p class="eyebrow rv">Was wir bauen</p><h2 class="h2 rv" id="hx-h-svc">Vier Gewerke, <em>eine</em> Werkstatt.</h2></div>
-  <ul class="hx-svc-l">${SERVICES.map((s, i) => `<li class="rv"><a href="/leistungen/${s.slug}/"><span class="hx-svc-i">${pic(PH[s.ill], '', { cls: 'ph', sizes: '(min-width:1000px) 25vw, 80vw' })}</span><h3><span class="ic">${ico(SIC[s.slug])}</span>${s.title}</h3><p>${s.short}</p><span class="hx-svc-a">Mehr erfahren<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></li>`).join('')}</ul></div>
+  <ul class="hx-svc-l">${SERVICES.map((s, i) => `<li class="rv"><a href="/leistungen/${s.slug}/"><span class="hx-svc-i">${pic(PH[s.ill], '', { cls: 'ph', sizes: '(min-width:1000px) 25vw, 80vw' })}</span><h3>${s.title}</h3><p>${s.short}</p><span class="hx-svc-a">Mehr erfahren<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></li>`).join('')}</ul></div>
 </section>
 
 <section class="hx-est" id="hx-est" aria-labelledby="hx-h-est">
