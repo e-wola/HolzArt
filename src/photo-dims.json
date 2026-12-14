@@ -1,0 +1,82 @@
+{
+ "hero-livingroom": [
+  1672,
+  941,
+  "wide"
+ ],
+ "stage1-shell": [
+  1672,
+  941,
+  "wide"
+ ],
+ "stage2-bones": [
+  1671,
+  941,
+  "wide"
+ ],
+ "stage3-furnished": [
+  1670,
+  941,
+  "wide"
+ ],
+ "werkstatt": [
+  1536,
+  1024,
+  "std"
+ ],
+ "wood-buche": [
+  1122,
+  1402,
+  "std"
+ ],
+ "wood-eiche": [
+  1122,
+  1402,
+  "std"
+ ],
+ "wood-esche": [
+  1122,
+  1402,
+  "std"
+ ],
+ "wood-kirsche": [
+  1122,
+  1402,
+  "std"
+ ],
+ "wood-laerche": [
+  1122,
+  1402,
+  "std"
+ ],
+ "wood-nussbaum": [
+  1122,
+  1402,
+  "std"
+ ],
+ "work-dachschraege": [
+  1122,
+  1402,
+  "std"
+ ],
+ "work-sideboard": [
+  1536,
+  1024,
+  "std"
+ ],
+ "work-treppe": [
+  1122,
+  1402,
+  "std"
+ ],
+ "work-wandverkleidung-2": [
+  1536,
+  1024,
+  "std"
+ ],
+ "work-wandverkleidung": [
+  1536,
+  1024,
+  "std"
+ ]
+}

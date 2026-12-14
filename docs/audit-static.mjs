@@ -1,0 +1,21 @@
+import fs from 'node:fs';import path from 'node:path';
+const root='site';const pages=[];
+(function w(d){for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory()){if(!['vendor','api','fonts','img','css','js'].includes(f.name))w(p)}else if(f.name.endsWith('.html'))pages.push(p)}})(root);
+const issues=[];const ex=u=>{u=u.split('#')[0].split('?')[0];if(!u.startsWith('/'))return true;let p=path.join(root,u);return fs.existsSync(p)&&(fs.statSync(p).isFile()||fs.existsSync(path.join(p,'index.html')))};
+const titles=new Set(),descs=new Set();
+for(const p of pages){const h=fs.readFileSync(p,'utf8');const n=p.replace(/\\/g,'/');
+ const t=(h.match(/<title>(.*?)<\/title>/)||[])[1]||'',d=(h.match(/name="description" content="(.*?)"/)||[])[1]||'';
+ const h1=(h.match(/<h1/g)||[]).length,canon=(h.match(/rel="canonical" href="(.*?)"/)||[])[1];
+ const h2n=(h.match(/<h2/g)||[]).length,h3first=h.indexOf('<h3')>-1&&h.indexOf('<h3')<h.indexOf('<h2');
+ const imgs=[...h.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]);const noalt=imgs.filter(i=>!/ alt=/.test(i)),nowh=imgs.filter(i=>!/width=/.test(i)||!/height=/.test(i));
+ const ld=[...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m=>{try{return JSON.parse(m[1])}catch(e){issues.push(n+': invalid JSON-LD');return null}});
+ const types=ld.flat().filter(Boolean).flatMap(x=>x['@graph']?x['@graph']:[x]).map(x=>x['@type']);
+ const broken=[...h.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1]).filter(u=>!/^(https?:|mailto:|tel:|#|data:)/.test(u)&&!ex(u));
+ console.log(n.padEnd(34),'T'+t.length,'D'+d.length,'h1:'+h1,'h2:'+h2n,'img:'+imgs.length,'noalt:'+noalt.length,'nowh:'+nowh.length,'canon:'+(canon?'y':'N'),types.join('/'),broken.length?'BROKEN '+broken:'');
+ if(titles.has(t))issues.push(n+': dup title');titles.add(t);if(descs.has(d))issues.push(n+': dup desc');descs.add(d);
+ if(t.length>65)issues.push(n+': title '+t.length);if(d.length<70||d.length>160)issues.push(n+': desc '+d.length);if(h1!==1)issues.push(n+': h1 '+h1);if(noalt.length)issues.push(n+': noalt');
+ if(/lorem|TODO|Platzhalter|Demo|Symbolbild/i.test(h))issues.push(n+': placeholder words');
+}
+console.log('ISSUES',issues);
+console.log(fs.readFileSync(root+'/robots.txt','utf8'));
+const sm=fs.readFileSync(root+'/sitemap.xml','utf8');console.log('sitemap urls',(sm.match(/<loc>/g)||[]).length, sm.match(/<loc>(.*?)<\/loc>/)[1]);
