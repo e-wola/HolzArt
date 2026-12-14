@@ -82,8 +82,8 @@ function home() {
       <p class="eyebrow hx-eb">Schreinerei &amp; Innenausbau · Mering</p>
       <h1 id="hx-h1" class="hx-h1 is-split-src" data-split>Schreinerei in Mering: Möbel, die <em>genau</em> passen.</h1>
       <p class="lead hx-lead">Wir messen bei Ihnen auf den Millimeter, bauen in der eigenen Werkstatt und montieren selbst. Ein Ansprechpartner vom ersten Strich bis zur Übergabe.</p>
-      <div class="hx-cta"><a class="btn" href="/kontakt/" data-anim="magnetic">Termin zum Aufmaß anfragen</a><a class="btn btn-ghost btn-calc" href="#hx-est">Richtwert berechnen</a><a class="hx-call" href="${tel}">${ico('phone')}<span><small>Lieber anrufen?</small><b>${C.phoneDisplay}</b></span></a></div>
-      <ul class="hx-trust" aria-label="Das erwartet Sie"><li>${ico('ruler')}Aufmaß vor Ort</li><li>${ico('tools')}Eigene Werkstatt</li><li>${ico('home')}Montage inklusive</li></ul>
+      <div class="hx-cta"><a class="btn" href="/kontakt/" data-anim="magnetic">Termin zum Aufmaß anfragen</a></div>
+      <ul class="hx-trust" aria-label="Das erwartet Sie"><li>Aufmaß vor Ort</li><li>Eigene Werkstatt</li><li>Montage inklusive</li></ul>
     </div>
     <figure class="hx-fig" id="hx-fig">
       ${pic('work-sideboard', 'Sideboard aus Nussbaum-Furnier mit geschlossenen Fronten vor heller Wand', { cls: 'hx-img', sizes: '(min-width:1000px) 56vw, 100vw', eager: true })}
@@ -106,7 +106,7 @@ function home() {
       <svg class="hx-badge" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><path id="hxc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="58" fill="#8A5120"/><text><textPath href="#hxc" fill="#F6EEDD" font-size="11.4" font-weight="600" letter-spacing="2.6">AUFMASS · FERTIGUNG · MONTAGE · </textPath></text><circle cx="60" cy="60" r="20" fill="none" stroke="#F6EEDD" stroke-width="1.6"/><circle cx="60" cy="60" r="12" fill="none" stroke="#F6EEDD" stroke-width="1.6"/><circle cx="60" cy="60" r="4.5" fill="#F6EEDD"/></svg>
     </figure>
   </div>
-  <div class="wrap"><ul class="hx-ticker" aria-label="Leistungen"><li>${ico('sideboard')}Möbel nach Maß</li><li>${ico('cabinet')}Einbauschränke</li><li>${ico('door')}Innentüren</li><li>${ico('wood')}Wandverkleidung</li><li>${ico('stairs')}Treppen &amp; Geländer</li></ul></div>
+  <div class="wrap"><ul class="hx-ticker" aria-label="Leistungen"><li>Möbel nach Maß</li><li>Einbauschränke</li><li>Innentüren</li><li>Wandverkleidung</li><li>Treppen &amp; Geländer</li></ul></div>
 </section>
 
 <section class="hx-sec hx-reveal" aria-labelledby="hx-h-reveal">

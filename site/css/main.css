@@ -306,7 +306,7 @@ h3 .ic .ico{width:21px;height:21px}
 .sec-dark h3 .ic,.is-home .steps.stack h3 .ic{background:rgba(229,168,100,.16);color:#E5A864}
 .dl h3,.step h3,.hx-steps h3,.hx-svc-l h3{display:flex;align-items:center}
 .hx-svc-l h3 .ic{margin-right:10px}
-.hx-trust{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 26px}
+.hx-trust{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 26px}
 .hx-trust li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;color:var(--tx)}
 .hx-trust .ico{width:36px;height:36px;padding:8px;border-radius:10px;background:rgba(138,81,32,.12);color:var(--oak-d)}
 .hx-call{flex-direction:row;align-items:center;gap:12px;flex-basis:100%}
@@ -370,3 +370,14 @@ select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:u
 .enq-prog li.on{background:none}
 .inp input,.inp select{padding-left:48px!important}
 .nav a.btn{font-weight:700}
+/* v5 no extra outer rings on active/focus states: state is shown by border/background only */
+*{-webkit-tap-highlight-color:transparent}
+.btn:focus,.btn:active,.btn:focus-visible,.hx-tabs button:focus,.hx-tabs button:focus-visible,.hx-chips span:focus-visible,.hx-pin:focus,.hx-pin:focus-visible,summary:focus-visible,.burger:focus-visible,.nav a:focus-visible,.opt:focus-within,.opt.tile:has(input:focus-visible),.opt.tile:has(input:checked),input:focus,select:focus,textarea:focus,[aria-invalid=true]{outline:none!important;box-shadow:none!important}
+.btn:focus-visible,.hx-tabs button:focus-visible{border-color:var(--tx)}
+input:focus,select:focus,textarea:focus{border-color:var(--oak-d);border-width:2px;padding:12px 15px}
+.inp input:focus,.inp select:focus{padding-left:47px!important}
+[aria-invalid=true]{border-color:#A32A1B!important}
+.opt.tile:has(input:checked){border-width:2px;padding:17px}
+.opt.tile:has(input:focus-visible){border-color:var(--tx)}
+.opt:has(input:checked){border-width:2px}
+a:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px}
