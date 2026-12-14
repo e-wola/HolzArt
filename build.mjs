@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { CONFIG as C } from './src/config.js';
+import { cssIcons } from './src/icons.js';
 import { renderHead, renderHeader, renderFooter } from './src/layout.js';
 import { allPages, SERVICES } from './src/pages.js';
 
@@ -25,6 +26,7 @@ function splitHeadings(html) {
 }
 
 const ver = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(OUT, f))).digest('hex').slice(0, 8);
+write('css/icons.css', cssIcons());
 write('js/site.config.js', `window.HA=${JSON.stringify({ phoneTel: C.phoneTel, phoneDisplay: C.phoneDisplay, formEndpoint: C.formEndpoint ? C.basePath + C.formEndpoint : null, items: C.items, materials: C.materials })};`);
 const V = { '/css/main.css': ver('css/main.css'), '/css/home.css': ver('css/home.css'), '/js/main.js': ver('js/main.js'), '/js/tools.js': ver('js/tools.js'), '/js/forms.js': ver('js/forms.js'), '/js/site.config.js': ver('js/site.config.js') };
 const versioned = (html) => Object.entries(V).reduce((h, [u, v]) => h.split(`"${u}"`).join(`"${u}?v=${v}"`), html);

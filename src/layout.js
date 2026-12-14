@@ -1,4 +1,5 @@
 import { CONFIG as C } from './config.js';
+import { ico } from './icons.js';
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const tel = `tel:${C.phoneTel}`;
 
@@ -42,6 +43,7 @@ ${C.staging || p.noindex ? '<meta name="robots" content="noindex, nofollow">' : 
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/montserrat-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/icons.css">
 <link rel="stylesheet" href="/css/main.css">
 ${p.home ? '<link rel="preload" as="image" href="/img/work-sideboard-1100.webp" imagesrcset="/img/work-sideboard-640.webp 640w, /img/work-sideboard-1100.webp 1100w" imagesizes="(min-width:1000px) 56vw, 100vw" fetchpriority="high">\n<link rel="stylesheet" href="/css/home.css">' : ''}
 ${schemaBlocks(p)}
@@ -73,7 +75,7 @@ export function renderFooter() {
   return `<footer class="ft">
   <div class="wrap ft-in">
     <div class="ft-brand"><a class="brand" href="/" aria-label="Zur Startseite">${LOGO}</a>
-      <p>${C.street}<br>${C.zip} ${C.city}<br><a href="${tel}">Tel. ${C.phoneDisplay}</a><br><a href="mailto:${C.email}">${C.email}</a></p></div>
+      <ul class="ft-c"><li>${ico('pin')}<span>${C.street}<br>${C.zip} ${C.city}</span></li><li>${ico('phone')}<a href="${tel}">Tel. ${C.phoneDisplay}</a></li><li>${ico('mail')}<a href="mailto:${C.email}">${C.email}</a></li></ul></div>
     <div><h2 class="ft-h">Leistungen</h2><ul>${SERV.map((n) => `<li><a href="${n[0]}">${n[1]}</a></li>`).join('')}</ul></div>
     <div><h2 class="ft-h">Unternehmen</h2><ul><li><a href="/ablauf-kosten/">Ablauf &amp; Kosten</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div>
     <div><h2 class="ft-h">Einsatzgebiet</h2><p>${C.places.map((x) => x[0]).join(', ')} und Umgebung.</p></div>

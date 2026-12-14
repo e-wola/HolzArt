@@ -1,5 +1,9 @@
 import { CONFIG as C } from './config.js';
 import { esc, tel, rings, SERV } from './layout.js';
+import { ico } from './icons.js';
+const SIC = { 'moebel-nach-mass': 'sideboard', einbauschraenke: 'cabinet', innenausbau: 'door', treppen: 'stairs' };
+const TIC = { 'moebel-nach-mass': 'sideboard', einbauschraenke: 'cabinet', innenausbau: 'door', treppen: 'stairs', unsicher: 'chat' };
+const STIC = ['chat', 'ruler', 'doc', 'tools'];
 
 // ---------- Photos (ChatGPT-generated, realistic; originals in src/photos-original, web files via docs/prep_photos.py) ----------
 import fs from 'node:fs';
@@ -48,6 +52,7 @@ export const SERVICES = [
     faq: [['Muss die ganze Treppe raus, wenn sie knarrt oder abgenutzt ist?', 'Nicht unbedingt. Häufig genügt es, Stufen zu erneuern oder zu verstärken. Wir schauen uns die Konstruktion vor Ort an.'], ['Welche Vorgaben gelten für Geländer?', 'Für Höhe und Stababstand gelten Vorschriften. Wir planen so, dass sie eingehalten werden, und sprechen Besonderheiten mit Ihnen ab.'], ['Wie lange dauert eine Treppenrenovierung?', 'Je nach Umfang meist nur einige Tage vor Ort. Den Zeitplan stimmen wir mit Ihnen ab, damit Sie Ihr Haus weiter nutzen können.']] },
 ];
 
+const MATP = { 'moebel-nach-mass': ['wood-nussbaum', 'Nussbaum-Holz mit feiner Maserung'], einbauschraenke: ['wood-eiche', 'Eichenholz mit ruhiger Maserung'], innenausbau: ['wood-esche', 'Eschenholz mit heller Maserung'], treppen: ['wood-buche', 'Buchenholz mit gleichmäßiger Maserung'] };
 const STEPS = [
   ['Erstgespräch', 'Sie schildern Ihr Vorhaben, am Telefon, per Formular oder in der Werkstatt. Wir klären Wünsche, Budgetrahmen und Zeitplan.'],
   ['Aufmaß und Entwurf', 'Wir messen vor Ort und erstellen einen Entwurf mit Maßen, Holzart und Innenaufteilung. Sie sehen, was entsteht, bevor wir sägen.'],
@@ -64,7 +69,7 @@ const GFAQ = [
 const faqBlock = (faq) => `<section class="sec"><div class="wrap narrow"><p class="eyebrow rv">Häufige Fragen</p><h2 class="h2 rv">Gut zu wissen</h2><div class="faq">${faq.map((f, i) => `<details class="rv"${i === 0 ? ' open' : ''}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div></div></section>`;
 const cta = (t = 'Ihr Vorhaben besprechen?', p = 'Schreiben Sie uns kurz, was Sie vorhaben. Wir melden uns und vereinbaren einen Termin zum Aufmaß.') => `<section class="cta"><div class="wrap cta-in"><div><h2 class="h2 rv">${t}</h2><p class="rv">${p}</p></div><div class="cta-b rv"><a class="btn btn-l" href="/kontakt/" data-anim="magnetic">Anfrage senden</a><a class="btn btn-ghost" href="${tel}">Tel. ${C.phoneDisplay}</a></div></div></section>`;
 const crumbs = (...c) => `<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Startseite</a>${c.map((x) => ` / ${x[1] ? `<a href="${x[1]}">${x[0]}</a>` : `<span aria-current="page">${x[0]}</span>`}`).join('')}</nav>`;
-const stepsHtml = (cls = '') => `<ol class="steps ${cls}">${STEPS.map((s, i) => `<li class="step"><div class="step-in"><span class="step-n">0${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ol>`;
+const stepsHtml = (cls = '') => `<ol class="steps ${cls}">${STEPS.map((s, i) => `<li class="step"><div class="step-in"><span class="step-n">0${i + 1}</span><h3><span class="ic">${ico(STIC[i])}</span>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ol>`;
 
 function home() {
   const woodMeta = [[4, 3, 'Tische, Schränke, Treppen'], [4, 4, 'Möbel, Regale, Kinderzimmer'], [3, 1, 'Wohn- und Essbereiche'], [4, 5, 'Moderne, offene Räume'], [3, 2, 'Möbel mit Patina'], [2, 3, 'Wand, Decke, Verkleidung']];
@@ -77,7 +82,8 @@ function home() {
       <p class="eyebrow hx-eb">Schreinerei &amp; Innenausbau · Mering</p>
       <h1 id="hx-h1" class="hx-h1 is-split-src" data-split>Schreinerei in Mering: Möbel, die <em>genau</em> passen.</h1>
       <p class="lead hx-lead">Wir messen bei Ihnen auf den Millimeter, bauen in der eigenen Werkstatt und montieren selbst. Ein Ansprechpartner vom ersten Strich bis zur Übergabe.</p>
-      <div class="hx-cta"><a class="btn" href="/kontakt/" data-anim="magnetic">Termin zum Aufmaß anfragen</a><a class="hx-call" href="${tel}"><span>Lieber anrufen?</span><b>${C.phoneDisplay}</b></a></div>
+      <div class="hx-cta"><a class="btn" href="/kontakt/" data-anim="magnetic">Termin zum Aufmaß anfragen</a><a class="btn btn-ghost btn-calc" href="#hx-est">Richtwert berechnen</a><a class="hx-call" href="${tel}">${ico('phone')}<span><small>Lieber anrufen?</small><b>${C.phoneDisplay}</b></span></a></div>
+      <ul class="hx-trust" aria-label="Das erwartet Sie"><li>${ico('ruler')}Aufmaß vor Ort</li><li>${ico('tools')}Eigene Werkstatt</li><li>${ico('home')}Montage inklusive</li></ul>
     </div>
     <figure class="hx-fig" id="hx-fig">
       ${pic('work-sideboard', 'Sideboard aus Nussbaum-Furnier mit geschlossenen Fronten vor heller Wand', { cls: 'hx-img', sizes: '(min-width:1000px) 56vw, 100vw', eager: true })}
@@ -100,7 +106,7 @@ function home() {
       <svg class="hx-badge" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><path id="hxc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="58" fill="#8A5120"/><text><textPath href="#hxc" fill="#F6EEDD" font-size="11.4" font-weight="600" letter-spacing="2.6">AUFMASS · FERTIGUNG · MONTAGE · </textPath></text><circle cx="60" cy="60" r="20" fill="none" stroke="#F6EEDD" stroke-width="1.6"/><circle cx="60" cy="60" r="12" fill="none" stroke="#F6EEDD" stroke-width="1.6"/><circle cx="60" cy="60" r="4.5" fill="#F6EEDD"/></svg>
     </figure>
   </div>
-  <div class="wrap"><ul class="hx-ticker" aria-label="Leistungen"><li>Möbel nach Maß</li><li>Einbauschränke</li><li>Innentüren</li><li>Wandverkleidung</li><li>Treppen &amp; Geländer</li></ul></div>
+  <div class="wrap"><ul class="hx-ticker" aria-label="Leistungen"><li>${ico('sideboard')}Möbel nach Maß</li><li>${ico('cabinet')}Einbauschränke</li><li>${ico('door')}Innentüren</li><li>${ico('wood')}Wandverkleidung</li><li>${ico('stairs')}Treppen &amp; Geländer</li></ul></div>
 </section>
 
 <section class="hx-sec hx-reveal" aria-labelledby="hx-h-reveal">
@@ -130,7 +136,7 @@ function home() {
 
 <section class="hx-sec hx-svc" aria-labelledby="hx-h-svc">
   <div class="wrap"><div class="hx-svc-h"><p class="eyebrow rv">Was wir bauen</p><h2 class="h2 rv" id="hx-h-svc">Vier Gewerke, <em>eine</em> Werkstatt.</h2></div>
-  <ul class="hx-svc-l">${SERVICES.map((s, i) => `<li class="rv"><a href="/leistungen/${s.slug}/"><span class="hx-svc-i">${pic(PH[s.ill], '', { cls: 'ph', sizes: '(min-width:1000px) 25vw, 80vw' })}</span><h3>${s.title}</h3><p>${s.short}</p><span class="hx-svc-a">Mehr erfahren<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></li>`).join('')}</ul></div>
+  <ul class="hx-svc-l">${SERVICES.map((s, i) => `<li class="rv"><a href="/leistungen/${s.slug}/"><span class="hx-svc-i">${pic(PH[s.ill], '', { cls: 'ph', sizes: '(min-width:1000px) 25vw, 80vw' })}</span><h3><span class="ic">${ico(SIC[s.slug])}</span>${s.title}</h3><p>${s.short}</p><span class="hx-svc-a">Mehr erfahren<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></li>`).join('')}</ul></div>
 </section>
 
 <section class="hx-est" id="hx-est" aria-labelledby="hx-h-est">
@@ -148,7 +154,7 @@ function home() {
 
 <section class="hx-sec hx-flow" aria-labelledby="hx-h-flow">
   <div class="wrap"><p class="eyebrow rv">Ablauf</p><h2 class="h2 rv" id="hx-h-flow">Vom Gespräch zur Übergabe.</h2>
-  <ol class="hx-steps" id="hx-steps">${STEPS.map((s, i) => `<li><span class="hx-dot">0${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>
+  <ol class="hx-steps" id="hx-steps">${STEPS.map((s, i) => `<li><span class="hx-dot">0${i + 1}</span><h3><span class="ic">${ico(STIC[i])}</span>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>
   <p class="rv"><a class="lnk" href="/ablauf-kosten/">Ablauf und Richtwerte im Detail &rarr;</a></p></div>
 </section>
 
@@ -170,8 +176,9 @@ function service(s) {
   const body = `
 <section class="phero"><div class="wrap phero-in"><div>${crumbs([s.nav])}<h1 class="h1 is-split-src" data-split>${s.h1}</h1><p class="lead rv">${s.intro}</p><div class="hero-b rv"><a class="btn" href="/kontakt/?v=${s.slug}" data-anim="magnetic">Dazu anfragen</a><a class="btn btn-ghost" href="/ablauf-kosten/">Richtwert berechnen</a></div></div>
 <div class="phero-v">${rings(10)}<div class="arch clip" data-anim="clip">${ill(s.ill, s.title)}</div></div></div></section>
-<section class="sec"><div class="wrap"><p class="eyebrow rv">Leistungsumfang</p><h2 class="h2 rv">Was dazugehört</h2><ul class="dl">${s.list.map((l) => `<li class="rv"><h3>${l[0]}</h3><p>${l[1]}</p></li>`).join('')}</ul></div></section>
-<section class="sec sec-tint"><div class="wrap two"><div><p class="eyebrow rv">Material</p><h2 class="h2 rv">Holz und Oberflächen</h2></div><div><p class="lead rv">${s.mats}</p><p class="rv"><a class="lnk" href="/ablauf-kosten/">Zum Richtwert-Rechner &rarr;</a></p></div></div></section>
+<section class="sec"><div class="wrap"><p class="eyebrow rv">Leistungsumfang</p><h2 class="h2 rv">Was dazugehört</h2><ul class="dl">${s.list.map((l) => `<li class="rv"><h3><span class="ic">${ico('check')}</span>${l[0]}</h3><p>${l[1]}</p></li>`).join('')}</ul></div></section>
+<section class="sec sec-tint"><div class="wrap two"><div><p class="eyebrow rv">Material</p><h2 class="h2 rv">Holz und Oberflächen</h2></div><div><p class="lead rv">${s.mats}</p><p class="rv"><a class="lnk" href="/ablauf-kosten/">Zum Richtwert-Rechner &rarr;</a></p></div></div>
+<div class="wrap mat-grid"><figure class="mat-fig rv">${pic(MATP[s.slug][0], MATP[s.slug][1], { cls: 'ph', sizes: '(min-width:900px) 40vw, 100vw' })}</figure><figure class="mat-fig rv">${pic('werkstatt', 'Hobelbank in der Schreinerwerkstatt mit Hobelspänen', { cls: 'ph', sizes: '(min-width:900px) 40vw, 100vw' })}</figure></div></section>
 <section class="sec"><div class="wrap"><p class="eyebrow rv">Ablauf</p><h2 class="h2 rv">So arbeiten wir</h2>${stepsHtml()}</div></section>
 ${faqBlock(s.faq)}${cta()}`;
   return { path: `/leistungen/${s.slug}/`, title: `${s.nav} in Mering | HolzArt Schreinerei`, desc: s.meta, crumbs: [[s.nav, `/leistungen/${s.slug}/`]], service: { title: s.title, desc: s.meta }, faq: s.faq, body };
@@ -182,6 +189,7 @@ function ablauf() {
   const body = `
 <section class="phero phero-s"><div class="wrap">${crumbs(['Ablauf & Kosten'])}<h1 class="h1 is-split-src" data-split>Ablauf und <em>Kosten</em> bei Möbeln nach Maß</h1><p class="lead rv">Von der ersten Idee bis zur Montage: So läuft ein Auftrag bei uns, und mit welchen Größenordnungen Sie rechnen können.</p></div></section>
 <section class="sec sec-tight"><div class="wrap">${stepsHtml()}</div></section>
+<section class="sec sec-tight"><div class="wrap band"><figure class="band-fig rv">${pic('werkstatt', 'Hobelbank in der Schreinerwerkstatt mit Hobelspänen', { cls: 'ph', sizes: '(min-width:1000px) 60vw, 100vw' })}</figure><ul class="band-l rv"><li>${ico('ruler')}<b>Aufmaß vor Ort</b><span>Wir messen bei Ihnen, bevor wir planen.</span></li><li>${ico('doc')}<b>Festes Angebot</b><span>Leistungsumfang und Termin schriftlich.</span></li><li>${ico('tools')}<b>Eigene Montage</b><span>Wir bauen ein und räumen auf.</span></li></ul></div></section>
 <section class="sec sec-tint" id="rechner"><div class="wrap two two-calc"><div><p class="eyebrow rv">Richtwert-Rechner</p><h2 class="h2 rv">Was kostet mein Vorhaben ungefähr?</h2><p class="rv">Wählen Sie Art, Menge und Material. Sie erhalten eine Spanne zur Orientierung. Das verbindliche Angebot folgt nach dem Aufmaß.</p></div>
 <form id="calc" class="card" novalidate><div class="fld"><label for="c-item">Was möchten Sie bauen lassen?</label><select id="c-item">${C.items.map((i) => `<option value="${i.id}">${i.label}</option>`).join('')}</select></div>
 <div class="fld"><label for="c-qty" id="c-qty-l">Menge in Meter Breite</label><input id="c-qty" type="number" inputmode="decimal" min="0.5" step="0.1" placeholder="z. B. 3" aria-describedby="c-err"></div>
@@ -196,19 +204,19 @@ function kontakt() {
   const body = `
 <section class="phero phero-s"><div class="wrap">${crumbs(['Kontakt'])}<h1 class="h1 is-split-src" data-split>Ihr Vorhaben, <em>kurz</em> geschildert</h1><p class="lead rv">In drei kurzen Schritten sagen Sie uns, was Sie planen. Wir melden uns zur Terminabstimmung für das Aufmaß.</p></div></section>
 <section class="sec sec-tight"><div class="wrap two two-form"><form id="enq" class="card" novalidate>
-<ol class="enq-prog" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
-<div class="enq-step"><h2 class="h3" tabindex="-1">Was möchten Sie umsetzen?</h2><fieldset class="fld"><legend class="sr">Vorhaben</legend>${[['moebel-nach-mass', 'Möbel nach Maß'], ['einbauschraenke', 'Einbauschrank oder Ankleide'], ['innenausbau', 'Türen, Wandverkleidung, Innenausbau'], ['treppen', 'Treppe oder Geländer'], ['unsicher', 'Noch nicht sicher, bitte beraten']].map((o, i) => `<label class="opt"><input type="radio" name="vorhaben" value="${o[0]}"${i === 0 ? ' checked' : ''}><span>${o[1]}</span></label>`).join('')}</fieldset><div class="enq-nav"><button class="btn" type="button" data-next>Weiter</button></div></div>
-<div class="enq-step" hidden><h2 class="h3" tabindex="-1">Wo und wann?</h2><div class="fld"><label for="plz">Postleitzahl des Objekts *</label><input id="plz" name="plz" inputmode="numeric" maxlength="5" autocomplete="postal-code"><span class="err" data-for="plz" hidden></span></div>
-<div class="fld"><label for="start">Gewünschter Zeitraum</label><select id="start" name="start"><option>So bald wie möglich</option><option>In den nächsten 3 Monaten</option><option>Später im Jahr</option><option>Noch offen</option></select></div><div class="enq-nav"><button class="btn btn-ghost" type="button" data-prev>Zurück</button><button class="btn" type="button" data-next>Weiter</button></div></div>
+<ol class="enq-prog" aria-hidden="true"><li class="on"><i>1</i><span>Vorhaben</span></li><li><i>2</i><span>Ort &amp; Zeit</span></li><li><i>3</i><span>Kontakt</span></li></ol>
+<div class="enq-step"><h2 class="h3" tabindex="-1">Was möchten Sie umsetzen?</h2><fieldset class="fld tiles"><legend class="sr">Vorhaben</legend>${[['moebel-nach-mass', 'Möbel nach Maß'], ['einbauschraenke', 'Einbauschrank oder Ankleide'], ['innenausbau', 'Türen, Wandverkleidung, Innenausbau'], ['treppen', 'Treppe oder Geländer'], ['unsicher', 'Noch nicht sicher, bitte beraten']].map((o, i) => `<label class="opt tile"><input type="radio" name="vorhaben" value="${o[0]}"${i === 0 ? ' checked' : ''}>${ico(TIC[o[0]])}<span>${o[1]}</span></label>`).join('')}</fieldset><div class="enq-nav"><button class="btn" type="button" data-next>Weiter</button></div></div>
+<div class="enq-step" hidden><h2 class="h3" tabindex="-1">Wo und wann?</h2><div class="fld"><label for="plz">Postleitzahl des Objekts *</label><span class="inp">${ico('pin')}<input id="plz" name="plz" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="z. B. 86415"></span><span class="err" data-for="plz" hidden></span></div>
+<div class="fld"><label for="start">Gewünschter Zeitraum</label><span class="inp">${ico('calendar')}<select id="start" name="start"><option>So bald wie möglich</option><option>In den nächsten 3 Monaten</option><option>Später im Jahr</option><option>Noch offen</option></select></span></div><div class="enq-nav"><button class="btn btn-ghost" type="button" data-prev>Zurück</button><button class="btn" type="button" data-next>Weiter</button></div></div>
 <div class="enq-step" hidden><h2 class="h3" tabindex="-1">Wie erreichen wir Sie?</h2>
-<div class="fld"><label for="name">Name *</label><input id="name" name="name" autocomplete="name"><span class="err" data-for="name" hidden></span></div>
-<div class="fld"><label for="tel">Telefon *</label><input id="tel" name="tel" type="tel" autocomplete="tel"><span class="err" data-for="tel" hidden></span></div>
-<div class="fld"><label for="mail">E-Mail (optional)</label><input id="mail" name="mail" type="email" autocomplete="email"><span class="err" data-for="mail" hidden></span></div>
-<div class="fld"><label for="text">Ihre Nachricht (optional)</label><textarea id="text" name="text" rows="4"></textarea></div>
+<div class="fld"><label for="name">Name *</label><span class="inp">${ico('chat')}<input id="name" name="name" autocomplete="name" placeholder="Vor- und Nachname"></span><span class="err" data-for="name" hidden></span></div>
+<div class="fld"><label for="tel">Telefon *</label><span class="inp">${ico('phone')}<input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Für den Rückruf"></span><span class="err" data-for="tel" hidden></span></div>
+<div class="fld"><label for="mail">E-Mail (optional)</label><span class="inp">${ico('mail')}<input id="mail" name="mail" type="email" autocomplete="email" placeholder="name@beispiel.de"></span><span class="err" data-for="mail" hidden></span></div>
+<div class="fld"><label for="text">Ihre Nachricht (optional)</label><textarea id="text" name="text" rows="4" placeholder="Was soll gebaut werden? Maße, Raum, Wünsche …"></textarea></div>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="fld"><label class="opt chk"><input type="checkbox" name="consent"><span>Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>. *</span></label><span class="err" data-for="consent" hidden></span></div>
-<p class="err" id="enq-err" role="alert" hidden></p><div class="enq-nav"><button class="btn btn-ghost" type="button" data-prev>Zurück</button><button class="btn" type="submit">Anfrage senden</button></div></div></form>
-<aside class="side"><h2 class="h3">Direkt erreichen</h2><p><a class="big-tel" href="${tel}">Tel. ${C.phoneDisplay}</a></p><p>${C.email}</p><h2 class="h3">Werkstatt</h2><p>${C.name}<br>${C.street}<br>${C.zip} ${C.city}</p><h2 class="h3">Einsatzgebiet</h2><p>${C.places.map((x) => x[0]).join(', ')} und Umgebung.</p></aside></div></section>`;
+<p class="err" id="enq-err" role="alert" hidden></p><p class="enq-note">${ico('doc')}Ihre Angaben werden nur zur Bearbeitung Ihrer Anfrage verwendet.</p><div class="enq-nav"><button class="btn btn-ghost" type="button" data-prev>Zurück</button><button class="btn" type="submit">Anfrage senden</button></div></div></form>
+<aside class="side"><figure class="side-fig">${pic('werkstatt', 'Hobelbank in der Schreinerwerkstatt mit Hobelspänen', { cls: 'ph', sizes: '(min-width:900px) 30vw, 100vw' })}</figure><h2 class="h3">Direkt erreichen</h2><ul class="side-l"><li>${ico('phone')}<a class="big-tel" href="${tel}">Tel. ${C.phoneDisplay}</a></li><li>${ico('mail')}<span>${C.email}</span></li></ul><h2 class="h3">Werkstatt</h2><ul class="side-l"><li>${ico('pin')}<span>${C.name}<br>${C.street}<br>${C.zip} ${C.city}</span></li></ul><h2 class="h3">Einsatzgebiet</h2><ul class="side-l"><li>${ico('home')}<span>${C.places.map((x) => x[0]).join(', ')} und Umgebung.</span></li></ul></aside></div></section>`;
   return { path: '/kontakt/', title: 'Kontakt & Anfrage | HolzArt Schreinerei Mering', desc: 'Anfrage an die Schreinerei in Mering: Vorhaben schildern und Termin zum Aufmaß vereinbaren. Telefon, E-Mail und Werkstattadresse.', crumbs: [['Kontakt', '/kontakt/']], body };
 }
 

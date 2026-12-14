@@ -29,6 +29,8 @@ A local craft business gets most of its work through trust and a clear first ste
 - Interactive tools in plain JavaScript: hotspots, before/after slider, wood tabs, rough price estimator, 3-step form with validation
 - Scroll animation with GSAP (respects `prefers-reduced-motion`)
 - Montserrat Bold headings, Archivo body text, no serif fonts, own logo
+- One button system (primary, outline, light-on-dark) with icons, plus a single line-icon set used across hero, services, process, forms, contact and footer
+- Redesigned three-step enquiry form: choice tiles with icons, labelled progress, inline validation
 - SEO: one H1 per page, unique titles and descriptions, canonical URLs, JSON-LD (LocalBusiness, Service, FAQPage, BreadcrumbList), sitemap
 - Fast by design: static HTML, WebP images, preloaded hero image, deferred scripts
 
